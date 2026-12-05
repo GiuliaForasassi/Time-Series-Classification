@@ -49,6 +49,70 @@ The best-performing ensemble achieved a local test accuracy of **80.00%**, outpe
 
 ---
 
-The best-performing ensemble achieved a local test accuracy of **80.00%**, outperforming the best individual model by **9.81 percentage points**.
+## 📈 Dataset & Preprocessing
+
+The dataset consists of **2,429 multivariate time series**, distributed across 12 different classes with a highly imbalanced class distribution. Each time series contains **36 time steps and 6 features**.
+
+<table width="100%">
+  <tr>
+    <td width="35%">
+      <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Number of time series</td><td>2,429</td></tr>
+        <tr><td>Number of classes</td><td>12</td></tr>
+        <tr><td>Time steps</td><td>36</td></tr>
+        <tr><td>Features</td><td>6</td></tr>
+        <tr><td>Input shape</td><td>(36, 6)</td></tr>
+        <tr><td>Train / Validation split</td><td>80% / 20%</td></tr>
+      </table>
+    </td>
+    <td align="center" width="65%">
+      <img src="./assets/dataset_sample.png" width="600" alt="Multivariate time series sample" />
+      <br />
+      <em>Example of a multivariate time series</em>
+    </td>
+  </tr>
+</table>
+
+### Class Imbalance Handling
+
+To address the highly imbalanced class distribution, two alternative strategies were investigated:
+
+- **Oversampling** — duplication of minority-class samples to reach a minimum number of samples per class.
+- **Class Weighting** — adjustment of class-specific loss weights to increase the importance of underrepresented classes.
+
+Experimental results showed that **oversampling was more effective than class weighting** for this dataset.
+
+<p align="center">
+  <img src="./assets/class_distribution.png" width="650" alt="Class distribution" />
+  <br />
+  <em>Class distribution before balancing</em>
+</p>
+
+### Feature Scaling
+
+Feature scaling was performed using **RobustScaler**, which relies on the median and interquartile range (IQR), making it less sensitive to outliers.
+
+$$
+x_{\text{scaled}} = \frac{x-\operatorname{median}(x)}{Q_3-Q_1}
+$$
+
+Standardization was preferred over normalization due to its better empirical performance on the dataset.
+
+### Data Augmentation
+
+To improve model generalization and reduce overfitting, random transformations were applied using the **tsaug** Python library:
+
+- **Additive Noise** — addition of random noise to the original time series.
+- **Random Dropout** — dropping values at randomly selected time steps.
+
+<p align="center">
+  <img src="./assets/data_augmentation.png" width="650" alt="Time series augmentation examples" />
+  <br />
+  <em>Illustrative examples of time series augmentation techniques</em>
+</p>
+
+---
+
 
 ---
