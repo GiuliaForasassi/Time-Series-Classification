@@ -33,3 +33,18 @@
 </table>
 
 ---
+
+## 📝 Abstract
+
+This project investigates **deep learning techniques for multivariate time series classification**, exploring multiple neural network architectures and training strategies to improve classification performance and generalization.
+
+Four main approaches were investigated:
+
+- **Convolutional Neural Networks (1D-CNNs)** — custom architecture developed as a baseline for temporal feature extraction.
+- **Recurrent Neural Networks (RNNs)** — LSTM and Bidirectional LSTM architectures for modeling temporal dependencies.
+- **Residual Networks (ResNet)** — deep convolutional architecture with skip connections.
+- **Ensemble Learning** — a combination of BiLSTM and ResNet models using prediction averaging.
+
+The best-performing ensemble achieved a local test accuracy of **80.00%**, outperforming the best individual model by **9.81 percentage points**.
+
+---
