@@ -94,10 +94,12 @@ Experimental results showed that **oversampling was more effective than class we
 Feature scaling was performed using **RobustScaler**, which relies on the median and interquartile range (IQR), making it less sensitive to outliers.
 
 $$
-x_{\text{scaled}} = \frac{x-\operatorname{median}(x)}{Q_3-Q_1}
+x_{\text{scaled}} = \frac{x-\text{median}(x)}{Q_3-Q_1}
 $$
 
-Standardization was preferred over normalization due to its better empirical performance on the dataset.
+Where $Q_1$ and $Q_3$ represent the first and third quartiles, respectively.
+
+Robust scaling was preferred over normalization due to its better empirical performance on the dataset.
 
 ### Data Augmentation
 
