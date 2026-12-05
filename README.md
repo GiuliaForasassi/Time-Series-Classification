@@ -116,5 +116,60 @@ To improve model generalization and reduce overfitting, random transformations w
 
 ---
 
+## 🧠 Methodology
+
+Four different approaches were investigated to progressively improve time series classification performance.
+
+### 1. Baseline 1D-CNN
+
+A custom **7-layer Convolutional Neural Network (1D-CNN)** was developed as a baseline model, combining:
+
+- 1D convolutional layers with ReLU activation
+- 1D MaxPooling layers
+- Dropout regularization
+- Fully connected layers
+- Softmax output layer
+
+### 2. Recurrent Neural Networks
+
+**LSTM and Bidirectional LSTM (BiLSTM)** architectures were explored to capture temporal dependencies within the input sequences.
+
+The networks combine recurrent layers for temporal feature extraction, dropout regularization and fully connected layers for classification.
+
+BiLSTM achieved better classification performance than the standard LSTM architecture.
+
+### 3. Residual Networks (ResNet)
+
+A residual convolutional architecture was developed using **three residual blocks**, each containing:
+
+- 1D convolutional layers
+- Batch normalization
+- ReLU activation
+- Skip connections
+
+The residual blocks are followed by a Global Average Pooling layer and a Softmax classification layer.
+
+Skip connections facilitate information flow and gradient propagation through deeper layers.
+
+### 4. Ensemble Learning
+
+To further improve classification performance, a **BiLSTM–ResNet ensemble** was developed by combining the predictions of recurrent and convolutional architectures through prediction averaging.
+
+<p align="center">
+  <img src="./assets/ensemble_architecture.png" width="600" alt="BiLSTM-ResNet ensemble architecture" />
+  <br />
+  <em>BiLSTM–ResNet ensemble architecture</em>
+</p>
+
+The final class probabilities are obtained by averaging the predictions of the two models:
+
+$$
+\bar{p}(x) = \frac{p_{\text{BiLSTM}}(x) + p_{\text{ResNet}}(x)}{2}
+$$
+
+This approach combines temporal dependencies learned by recurrent networks with features extracted by convolutional networks.
+
+---
+
 
 ---
