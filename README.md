@@ -161,15 +161,9 @@ To further improve classification performance, a **BiLSTM–ResNet ensemble** wa
   <em>BiLSTM–ResNet ensemble architecture</em>
 </p>
 
-The final class probabilities are obtained by averaging the predictions of the two models:
-
-$$
-\bar{p}(x) = \frac{p_{\text{BiLSTM}}(x) + p_{\text{ResNet}}(x)}{2}
-$$
-
 This approach combines temporal dependencies learned by recurrent networks with features extracted by convolutional networks.
 
 ---
 
 
----
+
