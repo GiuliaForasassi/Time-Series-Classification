@@ -213,5 +213,33 @@ The results highlight the effectiveness of combining recurrent and convolutional
 
 ---
 
+## 📁 Repository Structure
+
+- 📂 [assets/](./assets/) — Figures and visual resources.
+- 📓 [TimeSeriesClassificationBase.ipynb](./TimeSeriesClassificationBase.ipynb) — Baseline classification experiments.
+- 📓 [Final_notebook.ipynb](./Final_notebook.ipynb) — Model training and experimentation.
+- 📓 [Ensemble.ipynb](./Ensemble.ipynb) — Ensemble learning experiments.
+- 📄 [Second_Challenge.pdf](./Second_Challenge.pdf) — Technical project report.
+- 📝 [README.md](./README.md) — Project documentation.
+
+---
+
+## 📄 Project Report
+
+For a detailed description of the methodology, model architectures, training strategies and experimental results, refer to the full project report.
+
+<p align="center">
+  <a href="./Second_Challenge.pdf"><img src="https://img.shields.io/badge/Read%20Full%20Project%20Report-1F3A5F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Project Report" /></a>
+</p>
+
+---
+
+## 👥 Contributors
+
+- [Giulia Forasassi](https://github.com/GiuliaForasassi)
+- Manuel Montecalvo
+- Diego Martin
+
+
 
 
