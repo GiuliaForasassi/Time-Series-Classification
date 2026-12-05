@@ -191,5 +191,27 @@ Experimental results showed that Focal Loss did not provide further improvements
 
 ---
 
+## 📊 Experimental Results
+
+The performance of the different architectures was evaluated in terms of **classification accuracy on local test data**.
+
+<table align="center">
+  <tr>
+    <td align="center"><h2>70.19%</h2>Best Single Model</td>
+    <td align="center"><h2>80.00%</h2>Best Ensemble</td>
+    <td align="center"><h2>+9.81 pp</h2>Accuracy Improvement</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="./assets/model_comparison.png" width="750" alt="Model performance comparison" />
+</p>
+
+The **BiLSTM–ResNet ensemble** achieved the highest local test accuracy of **80.00%**, outperforming the best individual model (BiLSTM) by **9.81 percentage points**.
+
+The results highlight the effectiveness of combining recurrent and convolutional architectures for multivariate time series classification.
+
+---
+
 
 
