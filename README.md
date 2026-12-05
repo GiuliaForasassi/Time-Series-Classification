@@ -165,5 +165,31 @@ This approach combines temporal dependencies learned by recurrent networks with 
 
 ---
 
+## ⚙️ Training Setup
+
+All models were trained using **Google Colab**, monitoring validation accuracy and loss to identify potential overfitting.
+
+Different training configurations were evaluated to improve classification performance and model generalization.
+
+| Parameter | Configuration |
+| :--- | :--- |
+| Training environment | Google Colab |
+| Loss functions | Cross-Entropy, Sparse Cross-Entropy, Focal Loss |
+| Epochs | 200–500 |
+| Batch size | 64 or 128 |
+| Optimizer | Adam in selected experiments |
+| Early stopping patience | 20 |
+| Learning rate | Default Adam LR or ReduceLROnPlateau |
+
+### Training Strategies
+
+- **Early Stopping** — monitoring validation performance to mitigate overfitting.
+- **Adaptive Learning Rate** — reducing the learning rate when the monitored metric stops improving.
+- **Focal Loss** — focusing learning on difficult-to-classify samples.
+
+Experimental results showed that Focal Loss did not provide further improvements in classification performance.
+
+---
+
 
 
